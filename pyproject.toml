@@ -1,0 +1,61 @@
+[project]
+name = "pfs-m-media-tools-mkpfs"
+version = "1.4.0"
+description = "Smart lightweight multilingual Windows desktop application for creating, verifying, inspecting and extracting PlayStation PFS images with MkPFS."
+readme = "README_STUDIO_EN.md"
+authors = [
+    { name = "PFS-M-MEDIA TOOLS contributors" },
+    { name = "PSBrew / MkPFS contributors" },
+]
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = ["playstation", "pfs", "pfsc", "exfat", "desktop", "windows"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "cryptography>=46.0.0",
+    "zlib-ng>=0.5.1",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.10,<7", "pytest>=8.3"]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[project.scripts]
+mkpfs = "mkpfs.cli:main"
+pfs-m-media-tools = "mkpfs_studio.__main__:main"
+pfs-studio = "mkpfs_studio.__main__:main"
+
+[project.urls]
+MkPFS = "https://github.com/PSBrew/MkPFS"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mkpfs*", "mkpfs_studio*"]
+
+[tool.setuptools.package-data]
+mkpfs_studio = ["assets/*.png", "locales/*.json"]
+
+[tool.pytest.ini_options]
+junit_family = "legacy"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 119
+target-version = "py311"
+exclude = [".git", ".ruff_cache", ".venv", "build", "dist", "related-projects"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

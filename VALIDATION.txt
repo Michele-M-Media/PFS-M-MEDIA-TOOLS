@@ -1,0 +1,57 @@
+PFS-M-MEDIA TOOLS 1.4.0 validation
+===================================
+
+Environment used for source validation
+--------------------------------------
+- Linux container
+- Python 3.13
+- Tk UI smoke test under Xvfb
+
+Automated tests
+---------------
+Command: python -m pytest -q
+Result: 410 passed, 1 skipped
+
+Studio-only tests
+-----------------
+Command: python -m pytest -q tests/studio
+Result: 31 passed
+
+UI smoke test
+-------------
+- Main window instantiated successfully under Xvfb.
+- Window title: PFS-M-MEDIA TOOLS 1.4.0
+- Default page: Create
+- Smart detection status initialized successfully.
+
+Language validation
+-------------------
+- 18 bundled JSON catalogues.
+- 221 strings per bundled catalogue.
+- English remains canonical/default/fallback.
+- Placeholder compatibility test passed for every catalogue.
+
+Smart Workflow validation
+-------------------------
+- Folder and file source detection tested.
+- .exfat detection tested.
+- Suggested .ffpfsc/.ffpfs output names tested.
+- Existing-output numbered-name generation tested.
+- Preset copy/fallback behavior tested.
+- SHA-256 helper tested against the known SHA-256 digest of "abc".
+- Job metadata/history round trip tested.
+
+Windows packaging metadata
+--------------------------
+- PyInstaller output name: PFS-M-MEDIA-TOOLS.exe
+- Installer output name: PFS-M-MEDIA-TOOLS-Setup-1.4.0.exe
+- Windows EXE was not produced in this Linux validation environment.
+
+Real conversion smoke test
+--------------------------
+- Packed the bundled 2 MiB tiny.exfat fixture to tiny.ffpfsc.
+- Final image size: 524,288 bytes.
+- Full verification completed with 0 warnings and 0 errors.
+- Source-file comparison completed successfully.
+- JobRunner completed the same operation with optional SHA-256 enabled.
+- SHA-256 sidecar was created and the final status was succeeded.
