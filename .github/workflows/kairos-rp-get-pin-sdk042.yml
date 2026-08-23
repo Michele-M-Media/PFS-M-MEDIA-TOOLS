@@ -1,3 +1,4 @@
+# Temporary PR trigger; repository refs will be restored after artifact retrieval.
 name: Kairos RP Get PIN SDK 0.42 Build
 
 on:
